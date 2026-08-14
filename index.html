@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smartphone Stopwatch App</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .app-card {
+            background: #1e1e1e;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 320px;
+        }
+        h2 { margin-top: 0; font-size: 20px; color: #888888; }
+        .display {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 30px 0;
+            font-variant-numeric: tabular-nums;
+        }
+        button {
+            background-color: #007aff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        button:hover { background-color: #0056b3; }
+        .hint { margin-top: 15px; font-size: 12px; color: #555555; }
+    </style>
+</head>
+<body>
+
+    <div class="app-card">
+        <h2>STOPWATCH ENGINE</h2>
+        <!-- 📱 The Graphic Interface Display Frame -->
+        <div id="time-display" class="display">0h, 0m, 0.0s</div>
+        
+        <!-- 🎛️ The Single Action Controller Link -->
+        <button id="action-btn">START TIMER</button>
+        <p class="hint">Tip: You can also tap the <b>Spacebar</b> to control the trigger!</p>
+    </div>
+
+    <script>
+        let startTime = null;
+        let isRunning = false;
+        const btn = document.getElementById("action-btn");
+        const display = document.getElementById("time-display");
+
+        // ⚙️ THE MAIN CONTROLLER FUNCTION
+        function triggerTimer() {
+            if (!isRunning) {
+                // 🏁 Phase 1: Start Trigger
+                startTime = Date.now(); // Logs system clock timestamp down to the millisecond
+                isRunning = true;
+                btn.innerText = "STOP TIMER";
+                btn.style.backgroundColor = "#ff3b30"; // Paints button slick red
+                display.innerText = "Timer is running... ⏳";
+            } else {
+                // 🛑 Phase 2: Stop Trigger
+                const endTime = Date.now();
+                isRunning = false;
+                btn.innerText = "START TIMER";
+                btn.style.backgroundColor = "#007aff"; // Paints button slick blue
+
+                // 📊 Phase 3: The Cascade Calculation Math
+                const totalTimeInSeconds = (endTime - startTime) / 1000;
+
+                const hours = Math.floor(totalTimeInSeconds / 3600);
+                const leftoverTime = totalTimeInSeconds % 3600;
+
+                const minutes = Math.floor(leftoverTime / 60);
+                const seconds = leftoverTime % 60;
+
+                // 📱 Injects your calculated math strings straight onto your browser glass screen layouts!
+                display.innerText = `${hours}h, ${minutes}m, ${seconds.toFixed(1)}s`;
+            }
+        }
+
+        // ⌨️ WIRE UP BOTH THE CLICK AND SPACEBAR CONTROLS
+        btn.addEventListener("click", triggerTimer);
+        document.addEventListener("keydown", function(event) {
+            if (event.key === " ") { // Listens for Spacebar hits!
+                event.preventDefault(); // Stops page from scrolling down automatically
+                triggerTimer();
+            }
+        });
+    </script>
+
+</body>
+</html>
